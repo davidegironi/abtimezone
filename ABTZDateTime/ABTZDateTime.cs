@@ -5,11 +5,11 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.TimeZone.Objects;
+using NodaTime;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AB.TimeZone.Objects;
-using NodaTime;
 
 namespace AB.TimeZone
 {
@@ -24,7 +24,7 @@ namespace AB.TimeZone
         {
             TimeSpan ret = new TimeSpan(0, 0, 0);
 
-            Instant now = SystemClock.Instance.Now;
+            Instant now = SystemClock.Instance.GetCurrentInstant();
             var tzdatetimedb = DateTimeZoneProviders.Tzdb;
 
             try
@@ -68,7 +68,7 @@ namespace AB.TimeZone
         /// <returns></returns>
         public static IList<TZTimeZone> GetTimeZones()
         {
-            Instant now = SystemClock.Instance.Now;
+            Instant now = SystemClock.Instance.GetCurrentInstant();
             var tzdatetimedb = DateTimeZoneProviders.Tzdb;
             NodaTime.TimeZones.TzdbDateTimeZoneSource tzdb = NodaTime.TimeZones.TzdbDateTimeZoneSource.Default;
 
@@ -215,7 +215,7 @@ namespace AB.TimeZone
                 //get selected timezonedefault
                 DateTimeZone timezoneiana = DateTimeZoneProviders.Tzdb.GetZoneOrNull(ianaTZName);
                 //get current system time
-                Instant now = SystemClock.Instance.Now;
+                Instant now = SystemClock.Instance.GetCurrentInstant();
                 //zone the instant time
                 ret = now.InZone(timezoneiana).ToDateTimeUnspecified();
             }
@@ -233,7 +233,7 @@ namespace AB.TimeZone
             //get current timezonedefault
             DateTimeZone timezonedefault = DateTimeZoneProviders.Tzdb.GetSystemDefault();
             //get current system time
-            Instant now = SystemClock.Instance.Now;
+            Instant now = SystemClock.Instance.GetCurrentInstant();
             //zone the instant time
             return now.InZone(timezonedefault).ToDateTimeUnspecified();
         }
@@ -245,7 +245,7 @@ namespace AB.TimeZone
         public static DateTime GetCurrentUtcDateTime()
         {
             //utc the instant time
-            return SystemClock.Instance.Now.ToDateTimeUtc();
+            return SystemClock.Instance.GetCurrentInstant().ToDateTimeUtc();
         }
     }
 

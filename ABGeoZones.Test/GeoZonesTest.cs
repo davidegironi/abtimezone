@@ -1,6 +1,7 @@
-﻿using System;
-using ExcelLibrary.SpreadSheet;
+﻿using ExcelLibrary.SpreadSheet;
 using NUnit.Framework;
+using System;
+using System.IO;
 
 namespace AB.TimeZone.Test
 {
@@ -11,6 +12,8 @@ namespace AB.TimeZone.Test
 
         public GeoZonesTest()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
             geoZones = new ABGeoZones("TZShapeFile\\tz_world");
         }
 
@@ -34,7 +37,6 @@ namespace AB.TimeZone.Test
         }
 
         [Test]
-        //[Ignore]
         public void GetIanaTZName2()
         {
             //load from test sheet

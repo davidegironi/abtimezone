@@ -6,7 +6,7 @@ $solutionName = "ABTimeZone"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "42"
+$versionRevision = "43"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -46,16 +46,10 @@ $builds = @(
 				Name = "ABGeoZones.Test";
 			},
 			@{
-				Name = "ABGeoZones.TestConsole";
-			},
-			@{
 				Name = "ABTZDateTime.Debug";
 			},
 			@{
 				Name = "ABTZDateTime.Test";
-			},
-			@{
-				Name = "ABTZDateTime.TestConsole";
 			}
 		);
 		#files to include in the release binary package
