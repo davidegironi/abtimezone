@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+#if NETFRAMEWORK
 using ExcelLibrary.SpreadSheet;
+#endif
 using Npgsql;
 using NpgsqlTypes;
 
@@ -36,6 +38,7 @@ namespace AB.TimeZone.Test
             Console.WriteLine("THU (76.531203, -68.703161) TimeZone is: " + geoZones.FindIanaTZName(76.531203, -68.703161));
         }
 
+#if NETFRAMEWORK
         /// <summary>
         /// connect to a postress instance and use postgre to check timezonedefault
         /// </summary>
@@ -83,7 +86,9 @@ namespace AB.TimeZone.Test
             workbookout.Worksheets.Add(worksheetout);
             workbookout.Save("airportspgsql.xls");
         }
+#endif
 
+#if NETFRAMEWORK
         /// <summary>
         /// run a extended test
         /// </summary>
@@ -180,6 +185,7 @@ namespace AB.TimeZone.Test
 
             Console.WriteLine("done");
         }
+#endif
 
         static void Main(string[] args)
         {

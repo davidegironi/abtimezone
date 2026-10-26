@@ -72,21 +72,21 @@ namespace AB.TimeZone.Test
         public void FindIanaByWindowsTZName1()
         {
             bool contains = ABTZDateTime.FindIanaByWindowsTZName("W. Europe Standard Time").Contains("Europe/Rome");
-            Assert.True(contains);
+            Assert.That(contains, Is.True);
         }
 
         [Test]
         public void FindWindowsByIanaTZName1()
         {
             bool equal = ABTZDateTime.FindWindowsByIanaTZName("Europe/Rome").Equals("W. Europe Standard Time");
-            Assert.True(equal);
+            Assert.That(equal, Is.True);
         }
         
         [Test]
         public void GetTimeZones1()
         {
             bool hasitems = ABTZDateTime.GetTimeZones().Count > 0;
-            Assert.True(hasitems);
+            Assert.That(hasitems, Is.True);
         }
 
         [Test]
@@ -101,14 +101,14 @@ namespace AB.TimeZone.Test
         public void GetIanaTimeZones1()
         {
             bool hasitems = ABTZDateTime.GetIanaTimeZones().Count > 0;
-            Assert.True(hasitems);
+            Assert.That(hasitems, Is.True);
         }
 
         [Test]
         public void IsValidIanaTimeZones1()
         {
-            Assert.False(ABTZDateTime.IsValidIanaTimeZones("Europe/Romea"));
-            Assert.True(ABTZDateTime.IsValidIanaTimeZones("Europe/Rome"));
+            Assert.That(ABTZDateTime.IsValidIanaTimeZones("Europe/Romea"), Is.False);
+            Assert.That(ABTZDateTime.IsValidIanaTimeZones("Europe/Rome"), Is.True);
         }
 
         

@@ -4,9 +4,9 @@
     <RootNamespace>AB.TimeZone.Test</RootNamespace>
     <OutputType>Exe</OutputType>
     <AssemblyTitle>ABTZDateTime.Debug</AssemblyTitle>
-    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
-    <FileVersion>1.2.30307.0</FileVersion>
-    <Version>1.2.30307.0</Version>
+    <AssemblyVersion>1.2.32226.1</AssemblyVersion>
+    <FileVersion>1.2.32226.1</FileVersion>
+    <Version>1.2.32226.1</Version>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Data.DataSetExtensions" />
