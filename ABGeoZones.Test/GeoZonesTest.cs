@@ -1,6 +1,8 @@
-﻿using ExcelLibrary.SpreadSheet;
+﻿using ExcelDataReader;
+using ExcelDataReader;
 using NUnit.Framework;
 using System;
+using System.Text;
 using System.IO;
 
 namespace AB.TimeZone.Test
@@ -13,6 +15,7 @@ namespace AB.TimeZone.Test
         public GeoZonesTest()
         {
             Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
             geoZones = new ABGeoZones("TZShapeFile\\tz_world");
         }
@@ -25,43 +28,32 @@ namespace AB.TimeZone.Test
 
             expected = "Europe/Rome";
             actual = geoZones.FindIanaTZName(45.63075, 8.71293); //MXP
-            Assert.That(expected, Is.EqualTo(actual));
+            Assert.That(actual, Is.EqualTo(expected));
 
             expected = "Europe/London";
             actual = geoZones.FindIanaTZName(51.4775, -0.461389); //LHR
-            Assert.That(expected, Is.EqualTo(actual));
+            Assert.That(actual, Is.EqualTo(expected));
 
             expected = "Asia/Kathmandu";
             actual = geoZones.FindIanaTZName(28.200881, 83.982056); //PKR
-            Assert.That(expected, Is.EqualTo(actual));
+            Assert.That(actual, Is.EqualTo(expected));
         }
 
         [Test]
         public void GetIanaTZName2()
         {
-            //load from test sheet
-            Workbook db_airports = Workbook.Load("zonetests.xls");
-            Worksheet sheetdb = db_airports.Worksheets[0];
-            for (int rowIndex = sheetdb.Cells.FirstRowIndex; rowIndex <= sheetdb.Cells.LastRowIndex; rowIndex++)
+            using (FileStream stream = File.Open("zonetests.xls", FileMode.Open, FileAccess.Read))
+            using (IExcelDataReader reader = ExcelReaderFactory.CreateReader(stream))
             {
-                //skip first column (header of sheet)
-                if (rowIndex == 0)
-                    continue;
-
-                Row row = sheetdb.Cells.GetRow(rowIndex);
-                double latitude = 0.0;
-                double longitude = 0.0;
-                try
+                reader.Read();
+                while (reader.Read())
                 {
-                    latitude = Convert.ToDouble(row.GetCell(0).Value);
-                    longitude = Convert.ToDouble(row.GetCell(1).Value);
+                    double latitude = Convert.ToDouble(reader.GetValue(0));
+                    double longitude = Convert.ToDouble(reader.GetValue(1));
+                    string expected = Convert.ToString(reader.GetValue(2));
+                    string actual = geoZones.FindIanaTZName(latitude, longitude);
+                    Assert.That(actual, Is.EqualTo(expected));
                 }
-                catch { }
-
-                //do check
-                string expected = row.GetCell(2).StringValue;
-                string actual = geoZones.FindIanaTZName(latitude, longitude);
-                Assert.That(expected, Is.EqualTo(actual));
             }
         }
 

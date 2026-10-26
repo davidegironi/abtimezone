@@ -20,7 +20,7 @@ namespace AB.TimeZone
         private class GetTimeZones
         {
             public string timezone { get; set; }
-            public GeoAPI.Geometries.IGeometry[] geometry { get; set; }
+            public NetTopologySuite.Geometries.Geometry[] geometry { get; set; }
         }
 
         /// <summary>
@@ -49,14 +49,13 @@ namespace AB.TimeZone
                     feature.Attributes = new NetTopologySuite.Features.AttributesTable();
                     for (int i = 0; i < length; i++)
                     {
-                        object val = dataReader.GetValue(i);
-                        feature.Attributes.AddAttribute(keys[i], val);
+                        object val = dataReader.GetValue(i + 1);
+                        feature.Attributes.Add(keys[i], val);
                     }
                     //add feature to collection
                     featureCollection.Add(feature);
                 }
                 
-                GeoAPI.Geometries.IGeometryFactory gf = GeoAPI.GeometryServiceProvider.Instance.CreateGeometryFactory();
                 //built timezones array
                 foreach (NetTopologySuite.Features.Feature feature in featureCollection)
                 {
@@ -67,7 +66,7 @@ namespace AB.TimeZone
                         string timezone = table["TZID"].ToString();
 
                         //set getometry
-                        GeoAPI.Geometries.IGeometry geometry = feature.Geometry;
+                        NetTopologySuite.Geometries.Geometry geometry = feature.Geometry;
 
                         bool addnew = true;
                         foreach (GetTimeZones geotimezone in _geotimezones)
@@ -76,7 +75,7 @@ namespace AB.TimeZone
                             if (geotimezone.timezone.CompareTo(timezone) == 0)
                             {
                                 addnew = false;
-                                geotimezone.geometry = geotimezone.geometry.Concat<GeoAPI.Geometries.IGeometry>(new[] { geometry }).ToArray();
+                                geotimezone.geometry = geotimezone.geometry.Concat(new[] { geometry }).ToArray();
                             }
                         }
                         //add a new timezone and his first geometry
@@ -106,16 +105,16 @@ namespace AB.TimeZone
             string ret = "";
 
             //make search point
-            GeoAPI.Geometries.Coordinate point = new GeoAPI.Geometries.Coordinate(longitude, latitude);
+            NetTopologySuite.Geometries.Coordinate point = new NetTopologySuite.Geometries.Coordinate(longitude, latitude);
 
             //loop through zones and search for a point insize the zone
             foreach (GetTimeZones geotimezone in _geotimezones)
             {
-                foreach (GeoAPI.Geometries.IGeometry geometry in geotimezone.geometry)
+                foreach (NetTopologySuite.Geometries.Geometry geometry in geotimezone.geometry)
                 {
                     try
                     {
-                        if(NetTopologySuite.Algorithm.Locate.SimplePointInAreaLocator.Locate(point, geometry).Equals(GeoAPI.Geometries.Location.Interior))
+                        if(NetTopologySuite.Algorithm.Locate.SimplePointInAreaLocator.Locate(point, geometry).Equals(NetTopologySuite.Geometries.Location.Interior))
                         {
                             ret = geotimezone.timezone;
                             return ret;
@@ -132,7 +131,7 @@ namespace AB.TimeZone
             {
                 foreach (GetTimeZones geotimezone in _geotimezones)
                 {
-                    foreach (GeoAPI.Geometries.IGeometry geometry in geotimezone.geometry)
+                    foreach (NetTopologySuite.Geometries.Geometry geometry in geotimezone.geometry)
                     {
                         try
                         {
