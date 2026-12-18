@@ -3,10 +3,10 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.TimeZone</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32226.1</Version>
-    <AssemblyVersion>1.2.32226.1</AssemblyVersion>
-    <FileVersion>1.2.32226.1</FileVersion>
-    <PackageVersion>1.2.32226.1</PackageVersion>
+    <Version>1.2.32417.1</Version>
+    <AssemblyVersion>1.2.32417.1</AssemblyVersion>
+    <FileVersion>1.2.32417.1</FileVersion>
+    <PackageVersion>1.2.32417.1</PackageVersion>
     <AssemblyTitle>ABGeoZones</AssemblyTitle>
     <Title>Geo Zones timezone helper</Title>
     <Product>Geo Zones timezone helper</Product>
