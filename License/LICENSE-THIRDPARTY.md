@@ -57,7 +57,7 @@ Projects scanned: 6. Package/version entries: 59.
 | System.Memory | 4.6.3 | Direct, Transitive | net472 | ABGeoZones.Debug.csproj, ABGeoZones.Test.csproj, ABTZDateTime.Test.csproj | MIT | NuGet expression; verify package terms |
 | System.Numerics.Vectors | 4.6.0 | Transitive | net472 | ABGeoZones.csproj | MIT | NuGet expression; verify package terms |
 | System.Numerics.Vectors | 4.6.1 | Transitive | net472 | ABGeoZones.Debug.csproj, ABGeoZones.Test.csproj, ABTZDateTime.Test.csproj | MIT | NuGet expression; verify package terms |
-| System.Reflection.Metadata | 1.6.0 | Transitive | netcoreapp3.1 | ABGeoZones.Test.csproj, ABTZDateTime.Test.csproj | Not found in local NuGet metadata | Manual review required |
+| System.Reflection.Metadata | 1.6.0 | Transitive | netcoreapp3.1 | ABGeoZones.Test.csproj, ABTZDateTime.Test.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Reflection.Metadata | 8.0.0 | Transitive | net472 | ABGeoZones.Test.csproj, ABTZDateTime.Test.csproj | MIT | NuGet expression; verify package terms |
 | System.Runtime.CompilerServices.Unsafe | 4.5.2 | Transitive | net8.0, netcoreapp3.1 | ABGeoZones.csproj, ABGeoZones.Debug.csproj, ABGeoZones.Test.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Runtime.CompilerServices.Unsafe | 6.0.0 | Transitive | netcoreapp3.1 | ABGeoZones.Debug.csproj, ABTZDateTime.csproj, ABTZDateTime.Test.csproj | MIT | NuGet expression; verify package terms |
