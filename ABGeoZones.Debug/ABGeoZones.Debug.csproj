@@ -4,9 +4,9 @@
     <RootNamespace>AB.TimeZone.Test</RootNamespace>
     <OutputType>Exe</OutputType>
     <AssemblyTitle>ABGeoZones.Debug</AssemblyTitle>
-    <AssemblyVersion>1.2.32421.1</AssemblyVersion>
-    <FileVersion>1.2.32421.1</FileVersion>
-    <Version>1.2.32421.1</Version>
+    <AssemblyVersion>1.2.32422.1</AssemblyVersion>
+    <FileVersion>1.2.32422.1</FileVersion>
+    <Version>1.2.32422.1</Version>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="ExcelLibrary" Version="1.2011.7.31" />
